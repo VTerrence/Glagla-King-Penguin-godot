@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://y5s3wqksubk3"]
+
+[ext_resource type="Texture2D" uid="uid://skhhxmo3d5oh" path="res://assets/scenes/Acceuil/ecran_d'acceuil.png" id="1_w5csv"]
+[ext_resource type="Texture2D" uid="uid://dl4yy83xi74le" path="res://icon.svg" id="2_iq2lt"]
+[ext_resource type="Script" uid="uid://dfrq3al3egx33" path="res://scenes/acceuil/jouer.gd" id="3_sebly"]
+
+[node name="acceuil" type="Control" unique_id=155112763]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1728755300]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_w5csv")
+expand_mode = 1
+
+[node name="MenuButton" type="MenuButton" parent="." unique_id=785541175]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 138.0
+offset_right = 914.0
+offset_bottom = 559.0
+
+[node name="Jouer" type="TextureButton" parent="MenuButton" unique_id=211914126]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 75.0
+offset_right = 377.0
+offset_bottom = 203.0
+texture_normal = ExtResource("2_iq2lt")
+texture_pressed = ExtResource("2_iq2lt")
+texture_hover = ExtResource("2_iq2lt")
+script = ExtResource("3_sebly")
+
+[node name="Label" type="Label" parent="MenuButton/Jouer" unique_id=325120629]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 46.0
+offset_right = 83.0
+offset_bottom = 95.0
+text = "Jouer
+"
+
+[node name="Option" type="TextureButton" parent="MenuButton" unique_id=2078704884]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 200.0
+offset_right = 385.0
+offset_bottom = 328.0
+texture_normal = ExtResource("2_iq2lt")
+texture_pressed = ExtResource("2_iq2lt")
+texture_hover = ExtResource("2_iq2lt")
+
+[node name="Label" type="Label" parent="MenuButton/Option" unique_id=1563613329]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 37.0
+offset_right = 88.0
+offset_bottom = 86.0
+text = "Option
+
+"
+
+[node name="Quitter" type="TextureButton" parent="MenuButton" unique_id=364994549]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 333.0
+offset_right = 386.0
+offset_bottom = 461.0
+texture_normal = ExtResource("2_iq2lt")
+texture_pressed = ExtResource("2_iq2lt")
+texture_hover = ExtResource("2_iq2lt")
+
+[node name="Label" type="Label" parent="MenuButton/Quitter" unique_id=231596348]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 46.0
+offset_right = 83.0
+offset_bottom = 95.0
+text = "Quitter
+"
+
+[node name="Thèmes du jeux" type="AudioStreamPlayer" parent="." unique_id=1660874837]
+
+[connection signal="pressed" from="MenuButton/Jouer" to="MenuButton/Jouer" method="_on_pressed"]

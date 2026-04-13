@@ -1,0 +1,21 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1776085875
+icon.svg::CompressedTexture2D::7992708130427581006::1776085795::1776085876::1::::<><><>0<>0<>7efc42435c484a70a42298358c93b308<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+README.md::TextFile::-1::1776085795::0::1::::<><><>0<>0<><>::
+scene_manager.tscn::PackedScene::7867370658139262924::1776085795::0::1::::<><><>0<>0<><>::uid://y5s3wqksubk3::::res://scenes/acceuil/acceuil.tscn
+::res://assets/::1776085795
+::res://assets/scenes/::1776085795
+::res://assets/scenes/Acceuil/::1776085795
+ecran_d'acceuil.png::CompressedTexture2D::1284481709780252915::1776085795::1776085883::1::::<><><>0<>0<>ae1d0225438ab3384b3f81e4b7f69fe1<>res://.godot/imported/ecran_d'acceuil.png-69def9ef0522555d3751bd504f132810.ctex::
+::res://Autoload/::1776085795
+en dev.gd::GDScript::8712900492625893617::1776085795::0::1::::<>Node<><>0<>0<><>::
+node_manager.gd::GDScript::3318392746602375244::1776085795::0::1::::<>Node<><>0<>0<><>::
+::res://scenes/::1776085795
+::res://scenes/acceuil/::1776085795
+acceuil.tscn::PackedScene::1747607668743473652::1776085795::0::1::::<><><>0<>0<><>::uid://skhhxmo3d5oh::::res://assets/scenes/Acceuil/ecran_d'acceuil.png<>uid://dl4yy83xi74le::::res://icon.svg<>uid://dfrq3al3egx33::::res://scenes/acceuil/jouer.gd
+jouer.gd::GDScript::7546322183472730976::1776085795::0::1::::<>TextureButton<><>0<>0<><>::
+::res://scenes/Jeu/::1776085795
+::res://scenes/Jeu/Tutoriel/::1776085795
+compris.gd::GDScript::5999037189640178906::1776085795::0::1::::<>TextureButton<><>0<>0<><>::
+tutoriel.gd::GDScript::1803285779134348491::1776085795::0::1::::<>Control<><>0<>0<><>::
+Tutoriel.tscn::PackedScene::3870850224528891572::1776085795::0::1::::<><><>0<>0<><>::uid://dl4yy83xi74le::::res://icon.svg<>uid://crp8jbss60n2y::::res://scenes/Jeu/Tutoriel/compris.gd

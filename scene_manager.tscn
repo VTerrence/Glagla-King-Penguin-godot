@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dkdape1frred5"]
+
+[ext_resource type="PackedScene" uid="uid://y5s3wqksubk3" path="res://scenes/acceuil/acceuil.tscn" id="1_jo5df"]
+
+[node name="SceneManager" type="Node" unique_id=962703615]
+
+[node name="WorldContainer" type="Node" parent="." unique_id=757834523]
+
+[node name="acceuil" parent="WorldContainer" unique_id=155112763 instance=ExtResource("1_jo5df")]
+anchors_preset = -1
+anchor_right = 0.79600006
+anchor_bottom = 0.65900004
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 235.00793
+offset_bottom = 220.96799

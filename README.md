@@ -1,0 +1,38 @@
+# ❄️ Jeu du Pinguin
+
+Un jeu de réflexion à l'aspect loufoque sur un lac gelé généré procéduralement.  
+Le joueur doit atteindre la sortie en glissant sans pouvoir s’arrêter avant de rencontrer un obstacle, en faisant appel à sa logique, sa rapidité et sa capacité à trouver le chemin le plus court.
+
+
+## 📌 À propos du projet
+
+Le Jeu du Pinguin est un petit jeu 2D à l'aspect loufoque grid-based inspiré du concept du "Frozen Lake".  
+Le joueur évolue sur une grille de glace instable où des murs apparaissent aléatoirement.
+
+**Fonctionnalités déjà présentes :**
+- Système de gestion des scènes (Node Manager)
+- Scène d'accueil (Main Menu) fonctionnelle mais non complet.
+- Structure de base du projet configurée
+
+
+# 🎮 Comment tester le projet actuellement
+
+1. Clone ce repository
+2. Ouvre le projet avec **Godot 4.6** (ou version supérieure)
+3. Appuiyer sur F5
+4. Le menu d'accueil s'affichera.
+
+> Note : Le jeu n'est pas encore jouable. Seule la scène d'accueil est fonctionnelle.
+
+## 🛠️ Technologies utilisées
+
+- **Godot Engine 4.6**
+- GDScript
+
+---
+**Dernière mise à jour :** 13 Avril 2026  
+**Statut :** Phase de développement initial
+
+## 🚧 Prochaines étapes
+
+- Finir l'acceuil du jeu.
