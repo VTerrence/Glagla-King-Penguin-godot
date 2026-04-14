@@ -1,0 +1,4 @@
+res://scenes/acceuil/acceuil.tscn
+res://scene_manager.tscn
+res://scenes/Jeu/Tutoriel/Tutoriel.tscn
+res://scenes/acceuil/jouer.gd
