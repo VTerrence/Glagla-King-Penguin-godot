@@ -1,4 +1,4 @@
-# ❄️ Jeu du Pinguin
+# ❄️ Glagla King Penguin
 
 Un jeu de réflexion à l'aspect loufoque sur un lac gelé généré procéduralement.  
 Le joueur doit atteindre la sortie en glissant sans pouvoir s’arrêter avant de rencontrer un obstacle, en faisant appel à sa logique, sa rapidité et sa capacité à trouver le chemin le plus court.
