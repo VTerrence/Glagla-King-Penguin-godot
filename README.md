@@ -1,4 +1,4 @@
-# ❄️ Jeu du Pinguin
+# ❄️ Glagla King Penguin
 
 Un jeu de réflexion à l'aspect loufoque sur un lac gelé généré procéduralement.  
 Le joueur doit atteindre la sortie en glissant sans pouvoir s’arrêter avant de rencontrer un obstacle, en faisant appel à sa logique, sa rapidité et sa capacité à trouver le chemin le plus court.
@@ -6,13 +6,19 @@ Le joueur doit atteindre la sortie en glissant sans pouvoir s’arrêter avant d
 
 ## 📌 À propos du projet
 
-Le Jeu du Pinguin est un petit jeu 2D à l'aspect loufoque grid-based inspiré du concept du "Frozen Lake".  
+Glagla King Penguin est un petit jeu 2D à l'aspect loufoque grid-based inspiré du concept du "Frozen Lake".  
 Le joueur évolue sur une grille de glace instable où des murs apparaissent aléatoirement.
 
-**Fonctionnalités déjà présentes :**
-- Système de gestion des scènes (Node Manager)
-- Scène d'accueil (Main Menu) fonctionnelle mais non complet.
-- Structure de base du projet configurée
+## ✅ Fonctionnalités déjà présentes :
+- **Système de gestion des scènes** *(Node Manager)*  
+- **Scène d’accueil (Main Menu)** fonctionnelle mais encore incomplète :
+  - Boutons entièrement texturés pour tous les états  
+  - Bouton **Jouer** fonctionnel  
+  - Bouton **Quitter** fonctionnel avec demande de confirmation  
+  - Titre présent  
+  - Image de fond intégrée  
+  - Interface responsive  
+- **Structure de base du projet** correctement configurée
 
 
 # 🎮 Comment tester le projet actuellement
@@ -30,9 +36,10 @@ Le joueur évolue sur une grille de glace instable où des murs apparaissent al�
 - GDScript
 
 ---
-**Dernière mise à jour :** 13 Avril 2026  
+**Dernière mise à jour :** 15 Avril 2026  
 **Statut :** Phase de développement initial
 
 ## 🚧 Prochaines étapes
 
-- Finir l'acceuil du jeu.
+- Faire la scènes de jeu.
+- Ajouter des musiques.
