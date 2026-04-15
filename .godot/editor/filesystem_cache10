@@ -1,28 +1,28 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1776210336
+::res://::1776213364
 icon.svg::CompressedTexture2D::7992708130427581006::1776085795::1776085876::1::::<><><>0<>0<>7efc42435c484a70a42298358c93b308<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-README.md::TextFile::-1::1776210336::0::1::::<><><>0<>0<><>::
-scene_manager.tscn::PackedScene::7867370658139262924::1776168107::0::1::::<><><>0<>0<><>::uid://y5s3wqksubk3::::res://scenes/acceuil/acceuil.tscn
-::res://assets/::1776192370
-::res://assets/bouton/::1776207813
-bouton.png::CompressedTexture2D::5580034669480363612::1776185996::1776186019::1::::<><><>0<>0<>0cbb9a5c5b14aceaf2f204b37302cf10<>res://.godot/imported/bouton.png-ebb33994f88ed934285b6cc2b5770767.ctex::
-bouton_hover.png::CompressedTexture2D::6844284689406755158::1776207187::1776207218::1::::<><><>0<>0<>542d07be8b19d201387a3a0a0e313950<>res://.godot/imported/bouton_hover.png-2c54456db22eaeda2f23c69ce5f99274.ctex::
-bouton_press.png::CompressedTexture2D::5961404718737131049::1776207775::1776207813::1::::<><><>0<>0<>f008b2b4a0e579b9f8397f9ab7aafdba<>res://.godot/imported/bouton_press.png-50978a7194cb0a90b8abfd2c4c558e4a.ctex::
-::res://assets/font/::1776208842
-Hearty Winter.ttf::FontFile::5601398974871820884::1776208840::1776208842::1::::<><><>0<>0<>3226e24ebb3f52dfaf1c60cc10d2745a<>res://.godot/imported/Hearty Winter.ttf-e915e03836e1a2a7314fe963e0af7ff5.fontdata::
-PlymouthrockSnowdusted-8aXA.ttf::FontFile::1485439253947441709::1776193549::1776194398::1::::<><><>0<>0<>9acd0c5f4603733df8f3d283b2f46db0<>res://.godot/imported/PlymouthrockSnowdusted-8aXA.ttf-55268a57a0c1bf7c43208938fa3c79a1.fontdata::
-::res://assets/scenes/::1776085929
-::res://assets/scenes/Acceuil/::1776210646
-ecran_d'acceuil.jpg::CompressedTexture2D::2242770379426335781::1776167796::1776167805::1::::<><><>0<>0<>ace93248fa7f8b90cff9cd20e1abb572<>res://.godot/imported/ecran_d'acceuil.jpg-f6f54d679fa449d96206ca4a122605b5.ctex::
-title.png::CompressedTexture2D::9088158913970906408::1776210627::1776210648::1::::<><><>0<>0<>d939c6364a17b18d3269a8afc54cf94f<>res://.godot/imported/title.png-2c675a03626394017b04139d3e6ec9a1.ctex::
+README.md::TextFile::-1::1776213292::0::1::::<><><>0<>0<><>::
+scene_manager.tscn::PackedScene::7867370658139262924::1776213292::0::1::::<><><>0<>0<><>::uid://y5s3wqksubk3::::res://scenes/acceuil/acceuil.tscn
+::res://assets/::1776213292
+::res://assets/bouton/::1776213292
+bouton.png::CompressedTexture2D::5580034669480363612::1776213292::1776213365::1::::<><><>0<>0<>0cbb9a5c5b14aceaf2f204b37302cf10<>res://.godot/imported/bouton.png-ebb33994f88ed934285b6cc2b5770767.ctex::
+bouton_hover.png::CompressedTexture2D::6844284689406755158::1776213292::1776213366::1::::<><><>0<>0<>542d07be8b19d201387a3a0a0e313950<>res://.godot/imported/bouton_hover.png-2c54456db22eaeda2f23c69ce5f99274.ctex::
+bouton_press.png::CompressedTexture2D::5961404718737131049::1776213292::1776213366::1::::<><><>0<>0<>f008b2b4a0e579b9f8397f9ab7aafdba<>res://.godot/imported/bouton_press.png-50978a7194cb0a90b8abfd2c4c558e4a.ctex::
+::res://assets/font/::1776213292
+Hearty Winter.ttf::FontFile::5601398974871820884::1776213292::1776213365::1::::<><><>0<>0<>3226e24ebb3f52dfaf1c60cc10d2745a<>res://.godot/imported/Hearty Winter.ttf-e915e03836e1a2a7314fe963e0af7ff5.fontdata::
+::res://assets/scenes/::1776213292
+::res://assets/scenes/Acceuil/::1776213292
+ecran_d'acceuil.jpg::CompressedTexture2D::2242770379426335781::1776213292::1776213368::1::::<><><>0<>0<>ace93248fa7f8b90cff9cd20e1abb572<>res://.godot/imported/ecran_d'acceuil.jpg-f6f54d679fa449d96206ca4a122605b5.ctex::
+title.png::CompressedTexture2D::9088158913970906408::1776213292::1776213366::1::::<><><>0<>0<>d939c6364a17b18d3269a8afc54cf94f<>res://.godot/imported/title.png-2c675a03626394017b04139d3e6ec9a1.ctex::
 ::res://Autoload/::1776116834
 node_manager.gd::GDScript::3318392746602375244::1776085795::0::1::::<>Node<><>0<>0<><>::
 ::res://scenes/::1776166615
-::res://scenes/acceuil/::1776210336
-acceuil.tscn::PackedScene::1747607668743473652::1776210336::0::1::::<><><>0<>0<><>::uid://67odofedhux6::::res://assets/scenes/Acceuil/ecran_d'acceuil.jpg<>uid://clramdirvy6fg::::res://assets/bouton/bouton.png<>uid://c4romsoe7x52q::::res://assets/bouton/bouton_hover.png<>uid://dfrq3al3egx33::::res://scenes/acceuil/jouer.gd<>uid://cq60p2imdr2af::::res://assets/bouton/bouton_press.png<>uid://cl2mhtqvq2f7i::::res://assets/font/Hearty Winter.ttf
-jouer.gd::GDScript::7546322183472730976::1776206459::0::1::::<>TextureButton<><>0<>0<><>::
+::res://scenes/acceuil/::1776213292
+acceuil.tscn::PackedScene::1747607668743473652::1776213292::0::1::::<><><>0<>0<><>::uid://d2qmwc3uibeei::::res://assets/scenes/Acceuil/title.png<>uid://67odofedhux6::::res://assets/scenes/Acceuil/ecran_d'acceuil.jpg<>uid://clramdirvy6fg::::res://assets/bouton/bouton.png<>uid://c4romsoe7x52q::::res://assets/bouton/bouton_hover.png<>uid://dfrq3al3egx33::::res://scenes/acceuil/jouer.gd<>uid://cq60p2imdr2af::::res://assets/bouton/bouton_press.png<>uid://cl2mhtqvq2f7i::::res://assets/font/Hearty Winter.ttf<>uid://1lsu5hhjrxy::::res://scenes/acceuil/Quitter.gd
+jouer.gd::GDScript::7546322183472730976::1776213292::0::1::::<>TextureButton<><>0<>0<><>::
+Quitter.gd::GDScript::54374949955185282::1776213292::0::1::::<>Node<><>0<>0<><>::
 ::res://scenes/Jeu/::1776085929
-::res://scenes/Jeu/Tutoriel/::1776168165
-compris.gd::GDScript::5999037189640178906::1776085795::0::1::::<>TextureButton<><>0<>0<><>::
+::res://scenes/Jeu/Tutoriel/::1776213292
+compris.gd::GDScript::5999037189640178906::1776213292::0::1::::<>TextureButton<><>0<>0<><>::
 tutoriel.gd::GDScript::1803285779134348491::1776085795::0::1::::<>Control<><>0<>0<><>::
-Tutoriel.tscn::PackedScene::3870850224528891572::1776168165::0::1::::<><><>0<>0<><>::uid://dl4yy83xi74le::::res://icon.svg<>uid://crp8jbss60n2y::::res://scenes/Jeu/Tutoriel/compris.gd
+Tutoriel.tscn::PackedScene::3870850224528891572::1776213292::0::1::::<><><>0<>0<><>::uid://dl4yy83xi74le::::res://icon.svg<>uid://crp8jbss60n2y::::res://scenes/Jeu/Tutoriel/compris.gd
