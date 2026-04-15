@@ -1,0 +1,6 @@
+res://scenes/acceuil/acceuil.tscn
+res://scenes/acceuil/jouer.gd
+res://README.md
+res://scenes/acceuil/Quitter.gd
+res://scene_manager.tscn
+res://scenes/Jeu/Tutoriel/compris.gd

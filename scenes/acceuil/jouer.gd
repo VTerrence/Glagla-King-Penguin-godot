@@ -11,5 +11,5 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _on_pressed() -> void:
+func _on_jouer_pressed() -> void:
 	NodeManager.changer_scene("tutoriel", {}, true, "free", true)

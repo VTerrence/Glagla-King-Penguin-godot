@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dl4yy83xi74le" path="res://icon.svg" id="1_6krlt"]
 [ext_resource type="Script" uid="uid://crp8jbss60n2y" path="res://scenes/Jeu/Tutoriel/compris.gd" id="2_pw3wd"]
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_saqcu"]
+
 [node name="Tutoriel" type="Control" unique_id=769357944]
 layout_mode = 3
 anchors_preset = 15
@@ -12,11 +14,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1392070135]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 1154.0
-offset_bottom = 650.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_saqcu")
 
 [node name="Compris" type="TextureButton" parent="." unique_id=1976725022]
 layout_mode = 1

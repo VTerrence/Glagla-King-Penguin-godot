@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://skhhxmo3d5oh"
-path="res://.godot/imported/ecran_d'acceuil.png-69def9ef0522555d3751bd504f132810.ctex"
+uid="uid://c4romsoe7x52q"
+path="res://.godot/imported/bouton_hover.png-2c54456db22eaeda2f23c69ce5f99274.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/scenes/Acceuil/ecran_d'acceuil.png"
-dest_files=["res://.godot/imported/ecran_d'acceuil.png-69def9ef0522555d3751bd504f132810.ctex"]
+source_file="res://assets/bouton/bouton_hover.png"
+dest_files=["res://.godot/imported/bouton_hover.png-2c54456db22eaeda2f23c69ce5f99274.ctex"]
 
 [params]
 
