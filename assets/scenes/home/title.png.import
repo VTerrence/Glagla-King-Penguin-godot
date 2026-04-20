@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4romsoe7x52q"
-path="res://.godot/imported/bouton_hover.png-2c54456db22eaeda2f23c69ce5f99274.ctex"
+uid="uid://d2qmwc3uibeei"
+path="res://.godot/imported/title.png-3145bfaea2ee58413495da15df91db10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bouton/bouton_hover.png"
-dest_files=["res://.godot/imported/bouton_hover.png-2c54456db22eaeda2f23c69ce5f99274.ctex"]
+source_file="res://assets/scenes/home/title.png"
+dest_files=["res://.godot/imported/title.png-3145bfaea2ee58413495da15df91db10.ctex"]
 
 [params]
 

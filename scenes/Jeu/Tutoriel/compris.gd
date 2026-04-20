@@ -4,5 +4,5 @@ extends TextureButton
 
 
 func _on_pressed() -> void:
-	NodeManager.changer_scene("acceuil")
+	NodeManager.change_scene("home", {}, true, "free", false)
 	

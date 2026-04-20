@@ -1,9 +1,5 @@
 [gd_scene format=3 uid="uid://dkdape1frred5"]
 
-[ext_resource type="PackedScene" uid="uid://y5s3wqksubk3" path="res://scenes/acceuil/acceuil.tscn" id="1_jo5df"]
-
 [node name="SceneManager" type="Node" unique_id=962703615]
 
 [node name="WorldContainer" type="Node" parent="." unique_id=757834523]
-
-[node name="acceuil" parent="WorldContainer" unique_id=155112763 instance=ExtResource("1_jo5df")]
