@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://67odofedhux6"
-path="res://.godot/imported/ecran_d'acceuil.jpg-f6f54d679fa449d96206ca4a122605b5.ctex"
+uid="uid://clramdirvy6fg"
+path="res://.godot/imported/button.png-df2d645205cec9a9b9c0e7ff21f968d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/scenes/Acceuil/ecran_d'acceuil.jpg"
-dest_files=["res://.godot/imported/ecran_d'acceuil.jpg-f6f54d679fa449d96206ca4a122605b5.ctex"]
+source_file="res://assets/button/button.png"
+dest_files=["res://.godot/imported/button.png-df2d645205cec9a9b9c0e7ff21f968d5.ctex"]
 
 [params]
 

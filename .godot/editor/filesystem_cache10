@@ -1,0 +1,35 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1776720562
+icon.svg::CompressedTexture2D::7992708130427581006::1776520227::1776588183::1::::<><><>0<>0<>7efc42435c484a70a42298358c93b308<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+README.md::TextFile::-1::1776520227::0::1::::<><><>0<>0<><>::
+scene_manager.tscn::PackedScene::7867370658139262924::1776714448::0::1::::<><><>0<>0<><>::
+::res://assets/::1776720488
+::res://assets/button/::1776720532
+button.png::CompressedTexture2D::5580034669480363612::1776526132::1776720518::1::::<><><>0<>0<>458e8ded8e44369b091d04e4d80ac6c5<>res://.godot/imported/button.png-df2d645205cec9a9b9c0e7ff21f968d5.ctex::
+button_hover.png::CompressedTexture2D::6844284689406755158::1776526132::1776720525::1::::<><><>0<>0<>6ee5839ebbb14ac58a4e66b4cbc62dda<>res://.godot/imported/button_hover.png-01fd96d5d86df1c707f73cae50c416d1.ctex::
+button_press.png::CompressedTexture2D::5961404718737131049::1776526132::1776720532::1::::<><><>0<>0<>2ba6e51c08d8c5dad80a8689962e88e4<>res://.godot/imported/button_press.png-64e4a67877dc3876c7695c4a3d72f454.ctex::
+::res://assets/font/::1776588183
+Hearty Winter.ttf::FontFile::5601398974871820884::1776520227::1776588183::1::::<><><>0<>0<>3226e24ebb3f52dfaf1c60cc10d2745a<>res://.godot/imported/Hearty Winter.ttf-e915e03836e1a2a7314fe963e0af7ff5.fontdata::
+::res://assets/scenes/::1776720562
+::res://assets/scenes/home/::1776720555
+home_background.jpg::CompressedTexture2D::2242770379426335781::1776526132::1776720565::1::::<><><>0<>0<>56a1e6797d20a9414cc7caac82e086af<>res://.godot/imported/home_background.jpg-12359e1e7c1154c59e5b4fa15bb3eea4.ctex::
+title.png::CompressedTexture2D::9088158913970906408::1776520227::1776720562::1::::<><><>0<>0<>2ca72e3046793456732f6ba5af502415<>res://.godot/imported/title.png-3145bfaea2ee58413495da15df91db10.ctex::
+::res://assets/scenes/player/::1776588186
+bottom-idle.png::CompressedTexture2D::4580392403557446612::1776535200::1776588186::1::::<><><>0<>0<>b5b821f02e25dc743e53332f0f332efc<>res://.godot/imported/bottom-idle.png-b0a56675ff1ab3b63fbb489a6b7ed268.ctex::
+bottom-slide.png::CompressedTexture2D::8074506348087718823::1776535200::1776588186::1::::<><><>0<>0<>8315b114b88bb3783cc83a80bfce1616<>res://.godot/imported/bottom-slide.png-dbdea8d13f387a7822b51fdd8a1517f7.ctex::
+left-idle.png::CompressedTexture2D::8391963517416597577::1776535200::1776588186::1::::<><><>0<>0<>78cbaf31b24704c39e8dadd616b2b8e2<>res://.godot/imported/left-idle.png-fd6696a1b6fd3de1c88af6dac16a4c5b.ctex::
+left-slide.png::CompressedTexture2D::8779449533701149944::1776535200::1776588186::1::::<><><>0<>0<>962b3c950635c71068d527e75d2d9aa7<>res://.godot/imported/left-slide.png-dfdafd6ea6c6eb3bc5fb362ac9994d2e.ctex::
+::res://Autoload/::1776720394
+node_manager.gd::GDScript::3318392746602375244::1776720394::0::1::::<>Node<><>0<>0<><>::
+::res://scenes/::1776720365
+player.gd::GDScript::7678121575905166167::1776599763::0::1::::<>CharacterBody2D<><>0<>0<><>::
+player.tscn::PackedScene::6139735760166981116::1776599672::0::1::::<><><>0<>0<><>::uid://dnbl67p8hlwbf::::res://assets/scenes/player/bottom-slide.png<>uid://b6i1nndku3v0o::::res://assets/scenes/player/bottom-idle.png<>uid://dhnlsm5p5exp4::::res://scenes/player.gd<>uid://drteobqso3fjd::::res://assets/scenes/player/left-idle.png<>uid://dxc3iskjj0gdc::::res://assets/scenes/player/left-slide.png
+::res://scenes/home/::1776720562
+exit.gd::GDScript::54374949955185282::1776520227::0::1::::<>Node<><>0<>0<><>::
+home.tscn::PackedScene::1747607668743473652::1776720562::0::1::::<><><>0<>0<><>::uid://d2qmwc3uibeei::::res://assets/scenes/home/title.png<>uid://67odofedhux6::::res://assets/scenes/home/home_background.jpg<>uid://clramdirvy6fg::::res://assets/button/button.png<>uid://c4romsoe7x52q::::res://assets/button/button_hover.png<>uid://dfrq3al3egx33::::res://scenes/home/play.gd<>uid://cq60p2imdr2af::::res://assets/button/button_press.png<>uid://cl2mhtqvq2f7i::::res://assets/font/Hearty Winter.ttf<>uid://1lsu5hhjrxy::::res://scenes/home/exit.gd
+play.gd::GDScript::7546322183472730976::1776601382::0::1::::<>TextureButton<><>0<>0<><>::
+::res://scenes/Jeu/::1776520227
+::res://scenes/Jeu/Tutoriel/::1776713537
+compris.gd::GDScript::5999037189640178906::1776713537::0::1::::<>TextureButton<><>0<>0<><>::
+tutoriel.gd::GDScript::1803285779134348491::1776520227::0::1::::<>Control<><>0<>0<><>::
+Tutoriel.tscn::PackedScene::3870850224528891572::1776597697::0::1::::<><><>0<>0<><>::uid://dl4yy83xi74le::::res://icon.svg<>uid://crp8jbss60n2y::::res://scenes/Jeu/Tutoriel/compris.gd<>uid://ctqesy5jn1dya::::res://scenes/player.tscn

@@ -12,4 +12,4 @@ func _process(delta: float) -> void:
 
 
 func _on_jouer_pressed() -> void:
-	NodeManager.changer_scene("tutoriel", {}, true, "free", true)
+	NodeManager.change_scene("tutorial")

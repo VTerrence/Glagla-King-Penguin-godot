@@ -2,40 +2,46 @@ extends Node
 
 # ============================================================================
 # SCENE MANAGER — Autoload Godot 4
-# Fonctionnalités : transition, pause/fermeture, visibilité, transfert de données
+# Features: transition, pause/close, visibility, data transfer
 # ============================================================================
 
 const SCENES = {
-	"acceuil":   "res://scenes/acceuil/acceuil.tscn",
-	"tutoriel":  "res://scenes/Jeu/Tutoriel/tutoriel.tscn"
-	# Ajoute tes scènes ici
+	"home":     "res://scenes/home/home.tscn",
+	"tutorial": "res://scenes/Jeu/Tutoriel/tutoriel.tscn"
+	# Add your scenes here
 }
 
-# ---- Références nœuds ----
+# ---- Node references ----
 @onready var _world: Node = get_node("/root/SceneManager/WorldContainer")
-@onready var _scene_active: Node = get_node("/root/SceneManager/WorldContainer/acceuil")
-# ---- État interne ----
 
+# ---- Internal state ----
+# FIX: no more @onready pointing at home scene in the editor.
+# These two variables are managed exclusively by change_scene().
+var _active_scene: Node = null
 var _current_scene_name: String = ""
-var _scenes_pausees: Dictionary = {}   # { nom_scene: Node }
-var _en_transition: bool = false
+var _paused_scenes: Dictionary = {}   # { scene_name: Node }
+var _in_transition: bool = false
 
-# ---- UI créée dynamiquement ----
+# ---- Dynamically created UI ----
 var _transition_layer: CanvasLayer = null
 var _color_rect: ColorRect = null
 var _input_blocker: Control = null
 
-# ---- Paramètres exportables ----
+# ---- Exportable parameters ----
 @export var fade_duration: float = 0.3
 @export var transition_color: Color = Color.BLACK
+@export var start_scene: String = "home"
 
 # ============================================================================
-# INITIALISATION
+# INITIALIZATION
 # ============================================================================
 
 func _ready() -> void:
 	_setup_ui()
-	print("[SceneManager] Prêt.")
+	# without transition to avoid a black flash on startup.
+	# Make sure home is NOT a child of WorldContainer in the editor.
+	change_scene(start_scene, {}, false)
+	print("[SceneManager] Ready.")
 
 
 func _setup_ui() -> void:
@@ -56,17 +62,17 @@ func _setup_ui() -> void:
 	add_child(_input_blocker)
 
 # ============================================================================
-# CHANGEMENT DE SCÈNE PRINCIPAL
+# MAIN SCENE CHANGE
 # ============================================================================
 
-## Change de scène avec toutes les options.
+## Changes the scene with all available options.
 ##
-## [param scene_name]      Clé dans le dictionnaire SCENES.
-## [param data]            Données transmises à init_scene() de la nouvelle scène.
-## [param use_transition]  Active le fondu visuel.
-## [param previous_action] "free" (défaut) ou "pause".
-## [param hide_previous]   Si pause, cache la scène précédente (ignoré si "free").
-func changer_scene(
+## [param scene_name]      Key in the SCENES dictionary.
+## [param data]            Data passed to init_scene() of the new scene.
+## [param use_transition]  Enables the visual fade.
+## [param previous_action] "free" (default) or "pause".
+## [param hide_previous]   If paused, hides the previous scene (ignored if "free").
+func change_scene(
 		scene_name: String,
 		data: Dictionary = {},
 		use_transition: bool = true,
@@ -74,127 +80,123 @@ func changer_scene(
 		hide_previous: bool = true
 ) -> void:
 
-	if _en_transition:
-		push_warning("[SceneManager] Transition déjà en cours, requête ignorée.")
+	if _in_transition:
+		push_warning("[SceneManager] Transition already in progress, request ignored.")
 		return
 
 	if not SCENES.has(scene_name):
-		push_error("[SceneManager] Scène inconnue : '%s'" % scene_name)
+		push_error("[SceneManager] Unknown scene: '%s'" % scene_name)
 		return
 
-	_en_transition = true
+	_in_transition = true
 	_set_input_block(true)
 
-	# --- Fondu sortant ---
+	# --- Fade out ---
 	if use_transition:
 		await _fade_out()
 
-	# --- Gestion de la scène active ---
-	_gerer_scene_precedente(previous_action, hide_previous)
+	# --- Handle the active scene ---
+	_handle_previous_scene(previous_action, hide_previous)
 
-	# --- Chargement ---
-	var nouvelle_scene: Node = _charger_scene(scene_name)
-	if not nouvelle_scene:
-		push_error("[SceneManager] Échec du chargement de '%s'." % scene_name)
-		_en_transition = false
+	# --- Load ---
+	var new_scene: Node = _load_scene(scene_name)
+	if not new_scene:
+		push_error("[SceneManager] Failed to load '%s'." % scene_name)
+		_in_transition = false
 		_set_input_block(false)
 		if use_transition:
 			await _fade_in()
 		return
 
-	# --- Injection des données avant _ready() ---
-	if nouvelle_scene.has_method("init_scene"):
-		nouvelle_scene.init_scene(data)
+	# --- Inject data before _ready() ---
+	if new_scene.has_method("init_scene"):
+		new_scene.init_scene(data)
 
-	# --- Ajout à l'arbre ---
-	_world.add_child(nouvelle_scene)
-	_scene_active = nouvelle_scene
+	# --- Add to the tree ---
+	_world.add_child(new_scene)
+	_active_scene = new_scene
 	_current_scene_name = scene_name
 
-	# --- Fondu entrant ---
+	# --- Fade in ---
 	if use_transition:
 		await _fade_in()
 
 	_set_input_block(false)
-	_en_transition = false
-	print("[SceneManager] Scène active : '%s'" % scene_name)
+	_in_transition = false
+	print("[SceneManager] Active scene: '%s'" % scene_name)
 
 # ============================================================================
-# GESTION DE LA SCÈNE PRÉCÉDENTE
+# PREVIOUS SCENE HANDLING
 # ============================================================================
 
-func _gerer_scene_precedente(action: String, hide: bool) -> void:
-	if not _scene_active:
+func _handle_previous_scene(action: String, hide: bool) -> void:
+	if not _active_scene:
 		return
 
 	match action:
 		"free":
-			_scene_active.queue_free()
-			print("[SceneManager] Scène '%s' détruite." % _current_scene_name)
+			_active_scene.queue_free()
+			print("[SceneManager] Scene '%s' destroyed." % _current_scene_name)
 
 		"pause":
-			# Désactive le traitement et les inputs de la scène
-			_scene_active.set_process(false)
-			_scene_active.set_physics_process(false)
-			_scene_active.set_process_input(false)
-			_scene_active.set_process_unhandled_input(false)
+			_active_scene.set_process(false)
+			_active_scene.set_physics_process(false)
+			_active_scene.set_process_input(false)
+			_active_scene.set_process_unhandled_input(false)
 
 			if hide:
-				if _scene_active.has_method("hide"):
-					_scene_active.hide()
+				if _active_scene.has_method("hide"):
+					_active_scene.hide()
 				else:
-					_scene_active.visible = false
+					_active_scene.visible = false
 
-			# Enregistrement pour réactivation future
-			_scenes_pausees[_current_scene_name] = _scene_active
-			# On retire de l'arbre sans détruire
-			_world.remove_child(_scene_active)
-			print("[SceneManager] Scène '%s' mise en pause (cachée : %s)." % [_current_scene_name, hide])
+			_paused_scenes[_current_scene_name] = _active_scene
+			_world.remove_child(_active_scene)
+			print("[SceneManager] Scene '%s' paused (hidden: %s)." % [_current_scene_name, hide])
 
 		_:
-			push_warning("[SceneManager] previous_action inconnu : '%s'. Utilise 'free' ou 'pause'." % action)
-			_scene_active.queue_free()
+			push_warning("[SceneManager] Unknown previous_action: '%s'. Use 'free' or 'pause'." % action)
+			_active_scene.queue_free()
 
-	_scene_active = null
+	_active_scene = null
 
 # ============================================================================
-# RÉACTIVATION D'UNE SCÈNE EN PAUSE
+# RESUMING A PAUSED SCENE
 # ============================================================================
 
-## Réactive une scène précédemment mise en pause.
-## La scène redevient active ; l'ancienne scène active est gérée selon [param previous_action].
+## Resumes a previously paused scene.
+## The scene becomes active again; the previously active scene is handled
+## according to [param previous_action].
 ##
-## [param scene_name]      Clé de la scène à réactiver.
-## [param use_transition]  Active le fondu visuel.
-## [param previous_action] "free" ou "pause" pour l'ancienne scène active.
-## [param hide_previous]   Cache l'ancienne scène si elle est mise en pause.
-func reactiver_scene(
+## [param scene_name]      Key of the scene to resume.
+## [param use_transition]  Enables the visual fade.
+## [param previous_action] "free" or "pause" for the previously active scene.
+## [param hide_previous]   Hides the previous scene if it is paused.
+func resume_scene(
 		scene_name: String,
 		use_transition: bool = true,
 		previous_action: String = "free",
 		hide_previous: bool = true
 ) -> void:
 
-	if _en_transition:
-		push_warning("[SceneManager] Transition déjà en cours.")
+	if _in_transition:
+		push_warning("[SceneManager] Transition already in progress.")
 		return
 
-	if not _scenes_pausees.has(scene_name):
-		push_error("[SceneManager] Aucune scène en pause nommée '%s'." % scene_name)
+	if not _paused_scenes.has(scene_name):
+		push_error("[SceneManager] No paused scene named '%s'." % scene_name)
 		return
 
-	_en_transition = true
+	_in_transition = true
 	_set_input_block(true)
 
 	if use_transition:
 		await _fade_out()
 
-	# Gestion de la scène courante
-	_gerer_scene_precedente(previous_action, hide_previous)
+	_handle_previous_scene(previous_action, hide_previous)
 
-	# Récupération et remise en scène
-	var scene: Node = _scenes_pausees[scene_name]
-	_scenes_pausees.erase(scene_name)
+	var scene: Node = _paused_scenes[scene_name]
+	_paused_scenes.erase(scene_name)
 
 	scene.set_process(true)
 	scene.set_physics_process(true)
@@ -207,30 +209,30 @@ func reactiver_scene(
 		scene.visible = true
 
 	_world.add_child(scene)
-	_scene_active = scene
+	_active_scene = scene
 	_current_scene_name = scene_name
 
 	if use_transition:
 		await _fade_in()
 
 	_set_input_block(false)
-	_en_transition = false
-	print("[SceneManager] Scène '%s' réactivée." % scene_name)
+	_in_transition = false
+	print("[SceneManager] Scene '%s' resumed." % scene_name)
 
 # ============================================================================
-# CHARGEMENT
+# LOADING
 # ============================================================================
 
-func _charger_scene(scene_name: String) -> Node:
-	var chemin: String = SCENES[scene_name]
-	var packed: PackedScene = load(chemin)
+func _load_scene(scene_name: String) -> Node:
+	var path: String = SCENES[scene_name]
+	var packed: PackedScene = load(path)
 	if packed:
 		return packed.instantiate()
-	push_error("[SceneManager] Impossible de charger '%s'." % chemin)
+	push_error("[SceneManager] Unable to load '%s'." % path)
 	return null
 
 # ============================================================================
-# TRANSITIONS VISUELLES
+# VISUAL TRANSITIONS
 # ============================================================================
 
 func _fade_out() -> void:
@@ -244,7 +246,7 @@ func _fade_in() -> void:
 	await tween.finished
 
 # ============================================================================
-# BLOCAGE D'INPUTS
+# INPUT BLOCKING
 # ============================================================================
 
 func _set_input_block(blocked: bool) -> void:
@@ -253,21 +255,21 @@ func _set_input_block(blocked: bool) -> void:
 	)
 
 # ============================================================================
-# UTILITAIRES
+# UTILITIES
 # ============================================================================
 
 func get_scene_name() -> String:
 	return _current_scene_name
 
 func get_scene() -> Node:
-	return _scene_active
+	return _active_scene
 
 func is_transitioning() -> bool:
-	return _en_transition
+	return _in_transition
 
-func get_scenes_pausees() -> Array:
-	return _scenes_pausees.keys()
+func get_paused_scenes() -> Array:
+	return _paused_scenes.keys()
 
-func recharger_scene(use_transition: bool = true) -> void:
+func reload_scene(use_transition: bool = true) -> void:
 	if _current_scene_name:
-		await changer_scene(_current_scene_name, {}, use_transition)
+		await change_scene(_current_scene_name, {}, use_transition)
