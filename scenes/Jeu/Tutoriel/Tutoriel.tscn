@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dl4yy83xi74le" path="res://icon.svg" id="1_6krlt"]
 [ext_resource type="Script" uid="uid://crp8jbss60n2y" path="res://scenes/Jeu/Tutoriel/compris.gd" id="2_pw3wd"]
+[ext_resource type="PackedScene" uid="uid://ctqesy5jn1dya" path="res://scenes/player.tscn" id="3_dcu6f"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_saqcu"]
 
@@ -48,5 +49,9 @@ offset_top = -588.2
 offset_right = -543.80005
 offset_bottom = -588.2
 text = "J'ai compris"
+
+[node name="player" parent="." unique_id=455754636 instance=ExtResource("3_dcu6f")]
+position = Vector2(912.2053, 376.48105)
+scale = Vector2(0.14169665, 0.13027564)
 
 [connection signal="pressed" from="Compris" to="Compris" method="_on_pressed"]

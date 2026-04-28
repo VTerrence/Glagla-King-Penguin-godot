@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://y5s3wqksubk3"]
+
+[ext_resource type="Texture2D" uid="uid://d2qmwc3uibeei" path="res://assets/scenes/home/title.png" id="1_15mc3"]
+[ext_resource type="Texture2D" uid="uid://67odofedhux6" path="res://assets/scenes/home/home_background.jpg" id="1_yadrt"]
+[ext_resource type="Texture2D" uid="uid://clramdirvy6fg" path="res://assets/button/button.png" id="2_yadrt"]
+[ext_resource type="Texture2D" uid="uid://c4romsoe7x52q" path="res://assets/button/button_hover.png" id="3_6op53"]
+[ext_resource type="Script" uid="uid://dfrq3al3egx33" path="res://scenes/home/play.gd" id="3_sebly"]
+[ext_resource type="Texture2D" uid="uid://cq60p2imdr2af" path="res://assets/button/button_press.png" id="3_yadrt"]
+[ext_resource type="FontFile" uid="uid://cl2mhtqvq2f7i" path="res://assets/font/Hearty Winter.ttf" id="6_7uj2f"]
+[ext_resource type="Script" uid="uid://1lsu5hhjrxy" path="res://scenes/home/exit.gd" id="8_uxyir"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_15mc3"]
+font = ExtResource("6_7uj2f")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_yadrt"]
+font = ExtResource("6_7uj2f")
+font_size = 40
+
+[node name="accueil" type="Control" unique_id=155112763]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="TextureRect" parent="." unique_id=1158897080]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -654.871
+offset_top = -631.286
+offset_right = 654.87024
+offset_bottom = -8.713745
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_15mc3")
+expand_mode = 1
+
+[node name="fondAccueil" type="TextureRect" parent="." unique_id=1728755300]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_yadrt")
+expand_mode = 1
+
+[node name="ButtonVBoxContainer" type="VBoxContainer" parent="." unique_id=815221045]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -131.8836
+offset_right = 210.0
+offset_bottom = 303.1164
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 15
+
+[node name="Jouer" type="TextureButton" parent="ButtonVBoxContainer" unique_id=211914126]
+custom_minimum_size = Vector2(360, 135)
+layout_mode = 2
+texture_normal = ExtResource("2_yadrt")
+texture_pressed = ExtResource("3_yadrt")
+texture_hover = ExtResource("3_6op53")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_sebly")
+
+[node name="Label" type="Label" parent="ButtonVBoxContainer/Jouer" unique_id=325120629]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -197.89935
+offset_top = -76.5
+offset_right = 197.89935
+offset_bottom = 76.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+Jouer
+"
+label_settings = SubResource("LabelSettings_15mc3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Option" type="TextureButton" parent="ButtonVBoxContainer" unique_id=678168590]
+custom_minimum_size = Vector2(360, 135)
+layout_mode = 2
+texture_normal = ExtResource("2_yadrt")
+texture_pressed = ExtResource("3_yadrt")
+texture_hover = ExtResource("3_6op53")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ButtonVBoxContainer/Option" unique_id=1703755302]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -197.89935
+offset_top = -61.5
+offset_right = 197.89935
+offset_bottom = 61.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+Option
+"
+label_settings = SubResource("LabelSettings_yadrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quitter" type="TextureButton" parent="ButtonVBoxContainer" unique_id=1009497532]
+custom_minimum_size = Vector2(360, 135)
+layout_mode = 2
+texture_normal = ExtResource("2_yadrt")
+texture_pressed = ExtResource("3_yadrt")
+texture_hover = ExtResource("3_6op53")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("8_uxyir")
+
+[node name="Label" type="Label" parent="ButtonVBoxContainer/Quitter" unique_id=2036772273]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -197.89935
+offset_top = -61.5
+offset_right = 197.89935
+offset_bottom = 61.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+Quitter
+"
+label_settings = SubResource("LabelSettings_yadrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Thèmes du jeux" type="AudioStreamPlayer" parent="." unique_id=1660874837]
+
+[connection signal="pressed" from="ButtonVBoxContainer/Jouer" to="ButtonVBoxContainer/Jouer" method="_on_jouer_pressed"]
+[connection signal="pressed" from="ButtonVBoxContainer/Quitter" to="ButtonVBoxContainer/Quitter" method="_on_quitter_pressed"]
