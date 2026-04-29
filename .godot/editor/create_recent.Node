@@ -1,9 +1,0 @@
-CollisionShape2D
-AnimationPlayer
-AnimationTree
-Sprite2D
-AnimatedSprite2D
-CharacterBody2D
-TextureRect
-Label
-VBoxContainer

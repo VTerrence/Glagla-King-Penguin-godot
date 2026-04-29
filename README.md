@@ -11,14 +11,17 @@ Le joueur évolue sur une grille de glace instable où des murs apparaissent al�
 
 ## ✅ Fonctionnalités déjà présentes :
 - **Système de gestion des scènes** *(Node Manager)*  
-- **Scène d’accueil (Main Menu)** fonctionnelle mais encore incomplète :
+- **Scène d’accueil** fonctionnelle mais encore incomplète :
   - Boutons entièrement texturés pour tous les états  
   - Bouton **Jouer** fonctionnel  
   - Bouton **Quitter** fonctionnel avec demande de confirmation  
   - Titre présent  
   - Image de fond intégrée  
   - Interface responsive  
-- **Structure de base du projet** correctement configurée
+-- **Joueur** Joueur utilisable:
+	- Possibilité de mouvement
+	- Animations des mouvements
+
 
 
 # 🎮 Comment tester le projet actuellement
@@ -34,12 +37,22 @@ Le joueur évolue sur une grille de glace instable où des murs apparaissent al�
 
 - **Godot Engine 4.6**
 - GDScript
+- C sharp plus tard
 
 ---
-**Dernière mise à jour :** 15 Avril 2026  
+**Dernière mise à jour :** 30 Avril 2026  
 **Statut :** Phase de développement initial
 
 ## 🚧 Prochaines étapes
 
+- Ajouter les obstacles
 - Faire la scènes de jeu.
-- Ajouter des musiques.
+- Crée une partie Jouable.
+- Crée un systèmes de pathfinding sans technologie godot
+- Création de map procédural et toujours possible
+- Ajout de temps
+- Affichage de score
+- Configuration de la partie
+- Affichage et classement des scores
+- Creation du tutoriel
+- Création du menu d'option

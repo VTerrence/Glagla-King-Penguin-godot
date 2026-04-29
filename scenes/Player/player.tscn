@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dnbl67p8hlwbf" path="res://assets/scenes/player/bottom-slide.png" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://b6i1nndku3v0o" path="res://assets/scenes/player/bottom-idle.png" id="1_dqkch"]
-[ext_resource type="Script" uid="uid://dhnlsm5p5exp4" path="res://scenes/player.gd" id="1_qlg0r"]
+[ext_resource type="Script" uid="uid://dhnlsm5p5exp4" path="res://scenes/Player/player.gd" id="1_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://drteobqso3fjd" path="res://assets/scenes/player/left-idle.png" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://dxc3iskjj0gdc" path="res://assets/scenes/player/left-slide.png" id="4_tuyoq"]
 
@@ -11,6 +11,7 @@ size = Vector2(428.71777, 437.71945)
 
 [sub_resource type="Animation" id="Animation_fjrip"]
 length = 0.001
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -93,7 +94,7 @@ tracks/2/keys = {
 [sub_resource type="Animation" id="Animation_ur7pv"]
 resource_name = "bottom-slide"
 length = 1.6074833
-loop_mode = 2
+loop_mode = 1
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -177,7 +178,7 @@ tracks/2/keys = {
 [sub_resource type="Animation" id="Animation_3v2ag"]
 resource_name = "left-slide"
 length = 1.4946239
-loop_mode = 2
+loop_mode = 1
 step = 0.0625
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -225,11 +226,23 @@ _data = {
 &"left-slide": SubResource("Animation_3v2ag")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qlg0r"]
+animation = &"bottom-idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tuyoq"]
+animation = &"bottom-slide"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fjrip"]
 animation = &"bottom-idle"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_smehm"]
 animation = &"bottom-slide"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3v2ag"]
+animation = &"left-idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d2wvv"]
+animation = &"left-slide"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ur7pv"]
 animation = &"left-idle"
@@ -238,32 +251,82 @@ animation = &"left-idle"
 animation = &"left-slide"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_smehm"]
+advance_mode = 0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oprun"]
+advance_mode = 0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jej6c"]
+advance_mode = 0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tuyoq"]
-advance_mode = 2
+advance_mode = 0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ur7pv"]
+advance_mode = 0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fjrip"]
+advance_mode = 0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y4r1p"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qlg0r"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d2wvv"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3v2ag"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f1ej7"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a8ls1"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qfm1y"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fulsm"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4r5pv"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_60mlk"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4ail"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a38lo"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ni07"]
+advance_mode = 0
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_a8ls1"]
 states/Start/position = Vector2(299.2, 79.21921)
+states/bottom-idle/node = SubResource("AnimationNodeAnimation_qlg0r")
+states/bottom-idle/position = Vector2(562.221, -51.673584)
+states/bottom-slide/node = SubResource("AnimationNodeAnimation_tuyoq")
+states/bottom-slide/position = Vector2(717.24426, -51.353584)
 states/bottom_idle/node = SubResource("AnimationNodeAnimation_fjrip")
 states/bottom_idle/position = Vector2(563.2813, 34.66189)
 states/bottom_slide/node = SubResource("AnimationNodeAnimation_smehm")
-states/bottom_slide/position = Vector2(746.80005, 34.881268)
+states/bottom_slide/position = Vector2(718.00006, 34.747208)
+states/left-idle/node = SubResource("AnimationNodeAnimation_3v2ag")
+states/left-idle/position = Vector2(558.221, 240.09633)
+states/left-slide/node = SubResource("AnimationNodeAnimation_d2wvv")
+states/left-slide/position = Vector2(715.8229, 264.70703)
 states/left_idle/node = SubResource("AnimationNodeAnimation_ur7pv")
 states/left_idle/position = Vector2(563.1531, 176.67676)
 states/left_slide/node = SubResource("AnimationNodeAnimation_y4r1p")
 states/left_slide/position = Vector2(723.6, 176.49757)
-transitions = ["left_slide", "left_idle", SubResource("AnimationNodeStateMachineTransition_smehm"), "left_idle", "left_slide", SubResource("AnimationNodeStateMachineTransition_oprun"), "bottom_idle", "bottom_slide", SubResource("AnimationNodeStateMachineTransition_jej6c"), "Start", "bottom_idle", SubResource("AnimationNodeStateMachineTransition_tuyoq"), "bottom_slide", "bottom_idle", SubResource("AnimationNodeStateMachineTransition_ur7pv"), "bottom_idle", "left_idle", SubResource("AnimationNodeStateMachineTransition_fjrip"), "left_idle", "bottom_idle", SubResource("AnimationNodeStateMachineTransition_y4r1p")]
-graph_offset = Vector2(49.020992, 0)
+transitions = ["left_slide", "left_idle", SubResource("AnimationNodeStateMachineTransition_smehm"), "left_idle", "left_slide", SubResource("AnimationNodeStateMachineTransition_oprun"), "bottom_idle", "bottom_slide", SubResource("AnimationNodeStateMachineTransition_jej6c"), "Start", "bottom_idle", SubResource("AnimationNodeStateMachineTransition_tuyoq"), "bottom_slide", "bottom_idle", SubResource("AnimationNodeStateMachineTransition_ur7pv"), "bottom_idle", "left_idle", SubResource("AnimationNodeStateMachineTransition_fjrip"), "left_idle", "bottom_idle", SubResource("AnimationNodeStateMachineTransition_y4r1p"), "bottom_idle", "left_slide", SubResource("AnimationNodeStateMachineTransition_qlg0r"), "left_slide", "bottom_idle", SubResource("AnimationNodeStateMachineTransition_d2wvv"), "left_idle", "bottom_slide", SubResource("AnimationNodeStateMachineTransition_3v2ag"), "bottom_slide", "left_idle", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "bottom_idle", "bottom-idle", SubResource("AnimationNodeStateMachineTransition_a8ls1"), "bottom-idle", "bottom_idle", SubResource("AnimationNodeStateMachineTransition_qfm1y"), "bottom_slide", "bottom-slide", SubResource("AnimationNodeStateMachineTransition_fulsm"), "bottom-slide", "bottom_slide", SubResource("AnimationNodeStateMachineTransition_4r5pv"), "left_slide", "left-slide", SubResource("AnimationNodeStateMachineTransition_60mlk"), "left-slide", "left_slide", SubResource("AnimationNodeStateMachineTransition_i4ail"), "left_idle", "left-idle", SubResource("AnimationNodeStateMachineTransition_a38lo"), "left-idle", "left_idle", SubResource("AnimationNodeStateMachineTransition_4ni07")]
+graph_offset = Vector2(49.020992, -44.01003)
 
 [node name="player" type="CharacterBody2D" unique_id=455754636]
 script = ExtResource("1_qlg0r")
