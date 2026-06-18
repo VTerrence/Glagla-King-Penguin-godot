@@ -6,8 +6,8 @@ extends Node
 # ============================================================================
 
 const SCENES = {
-	"home":     "res://scenes/home/home.tscn",
-	"tutorial": "res://scenes/Jeu/Tutoriel/tutoriel.tscn"
+	"home": "res://scenes/home/home.tscn",
+	"game": "res://scenes/Game/Levels/Levels.tscn"
 	# Add your scenes here
 }
 

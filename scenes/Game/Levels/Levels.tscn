@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bvfclqlm2opeq"]
+
+[ext_resource type="TileSet" uid="uid://b2bk38oiiqm4g" path="res://scenes/Game/Levels/ground.tres" id="1_1jjya"]
+[ext_resource type="PackedScene" uid="uid://ctqesy5jn1dya" path="res://scenes/Player/player.tscn" id="1_f7ccg"]
+[ext_resource type="Script" uid="uid://lvxu2s4s4nuo" path="res://scenes/Game/Levels/map_generator.gd" id="2_1jjya"]
+[ext_resource type="Texture2D" uid="uid://dm2dbvy0fw1f5" path="res://assets/scenes/Levels/Obstacles/obsctacle3.png" id="5_arrnu"]
+
+[node name="Game" type="Node2D" unique_id=1851823877]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1286906668]
+scale = Vector2(0.2, 0.2)
+tile_set = ExtResource("1_1jjya")
+script = ExtResource("2_1jjya")
+
+[node name="player" parent="." unique_id=455754636 instance=ExtResource("1_f7ccg")]
+position = Vector2(852.00006, 827.00006)
+scale = Vector2(0.21, 0.203)
+
+[node name="Obsctacle5" type="Sprite2D" parent="." unique_id=1688508719]
+position = Vector2(727, 815.99994)
+scale = Vector2(0.103515625, 0.09863281)
+texture = ExtResource("5_arrnu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obsctacle5" unique_id=850326567]

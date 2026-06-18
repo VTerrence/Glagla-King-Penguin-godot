@@ -348,3 +348,5 @@ anim_player = NodePath("../AnimationPlayer")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=658142538]
 position = Vector2(0, -3.6433563)
 shape = SubResource("RectangleShape2D_qlg0r")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=763953156]
